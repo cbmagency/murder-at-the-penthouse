@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Murder at the Penthouse//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:murder-at-the-penthouse-20270123@invite
+DTSTAMP:20261129T170000Z
+DTSTART:20270124T000000Z
+DTEND:20270124T040000Z
+SUMMARY:Murder at the Penthouse
+LOCATION:The Penthouse (address by text)
+DESCRIPTION:Hosted by Meshia. Dress code: Dressed to kill. Arrival details come by text on the day.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Murder at the Penthouse is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

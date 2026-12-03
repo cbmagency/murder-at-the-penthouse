@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0c0c">
+<title>Murder at the Penthouse</title>
+
+<!-- LINK PREVIEW (what guests see when you text the link).
+     After you publish, replace YOUR-LINK below with your real site address. -->
+<meta property="og:title" content="You have mail">
+<meta property="og:description" content="Murder at the Penthouse · Saturday, January 23, 2027">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://YOUR-LINK/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="assets/env-closed-s.webp">
+<link rel="preload" as="image" href="assets/linen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE: intimate, hushed, expensive. A letter from a friend, not a flyer.
+   IDEA: a real flat-lay on a dark linen table: black deckle envelope, gold wax "19", oxblood card.
+   PICTURE: photographed objects layered like a stylist's table; the card slides out of the pocket.
+   COLOUR/TYPE: charcoal linen, matte black, oxblood, antique gold, ivory ink. Pinyon Script + Bodoni Moda + Inter caps.
+   LAYOUT: one stage scaled to the phone (--S); RSVP lives under the envelope. */
+:root{
+  --S:min(100vw,480px);
+  --ivory:#f1e8d8; --ivory-dim:rgba(241,232,216,.72); --line:rgba(241,232,216,.38);
+  --ox:#5a1219; --ox-lo:#2b0a0e; --err:#ffc9bf;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+*{-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{overflow-x:clip}
+.stage-wrap,.intro{overflow-x:clip}
+body{min-height:100svh;background:#0d0c0c;color:var(--ivory);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.linen{position:fixed;inset:0;z-index:-1;background:#0d0c0c url(assets/linen.jpg) center top/cover no-repeat}
+.linen::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 38% at 50% 22%,rgba(255,196,120,.16),transparent 70%);mix-blend-mode:screen;animation:candle 5.5s steps(1,end) infinite}
+@keyframes candle{0%{opacity:.75}9%{opacity:.62}14%{opacity:.82}31%{opacity:.7}38%{opacity:.86}52%{opacity:.66}61%{opacity:.78}77%{opacity:.6}84%{opacity:.8}}
+.linen::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,transparent 30%,rgba(0,0,0,.55) 100%)}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{display:block;max-width:none;height:auto;user-select:none;-webkit-user-drag:none}
+/* images carry their own baked shadow: 8% padding on every side */
+.sh{width:116%;margin:-8%}
+
+/* ---------- INTRO: YOU HAVE MAIL ---------- */
+.intro{min-height:100svh;display:grid;place-items:center;align-content:center;gap:clamp(18px,4vh,34px);padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.from{margin:0}
+.from small{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-dim)}
+.from span{display:block;margin-top:2px;font:400 clamp(54px,16vw,84px)/1.05 "Pinyon Script",cursive;color:var(--ivory)}
+.env{position:relative;width:min(86vw,440px);border:0;padding:0;background:none;cursor:pointer;border-radius:4px;animation:arrive 1s cubic-bezier(.2,.8,.2,1) both}
+.env .sh{transform:rotate(-2.5deg)}
+@keyframes arrive{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+.hint{margin:0;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#d9bd7f;animation:pulse 2.6s ease-in-out 1.2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.flash{position:fixed;inset:0;z-index:50;background:#fbf6ec;opacity:0;pointer-events:none}
+
+/* ---------- STAGE: THE FLAT-LAY ---------- */
+.stage-wrap{display:none;padding-top:calc(8px + env(safe-area-inset-top))}
+.revealed .stage-wrap{display:block}
+.revealed .intro{display:none}
+.stage{position:relative;width:var(--S);height:calc(var(--S) * 2.04);margin:0 auto}
+.stage>*{position:absolute}
+.prop{pointer-events:none}
+.florals{width:calc(var(--S)*.62);right:calc(var(--S)*-.12);top:calc(var(--S)*-.02);transform:rotate(14deg);z-index:1}
+.coupe{width:calc(var(--S)*.40);left:calc(var(--S)*-.16);top:calc(var(--S)*.86);z-index:1}
+.envback{width:var(--S);left:0;top:calc(var(--S)*.98);z-index:2;pointer-events:none}
+.pocket{width:var(--S);left:0;top:calc(var(--S)*.98);z-index:4;pointer-events:none}
+.key{width:calc(var(--S)*.36);right:calc(var(--S)*.02);top:calc(var(--S)*1.61);transform:rotate(-22deg);z-index:5}
+/* the card slides inside a clip that ends at the envelope's bottom edge */
+.slot{left:0;right:0;top:calc(var(--S)*-.2);height:calc(var(--S)*2.19);overflow:hidden;z-index:3;pointer-events:none}
+.card{position:absolute;left:13%;width:74%;top:calc(var(--S)*.28);aspect-ratio:1000/1916;border:0;padding:0;background:none;color:var(--ivory);
+  pointer-events:auto;cursor:zoom-in;container-type:inline-size;text-align:center;will-change:transform}
+.card>img{position:absolute;left:-8%;top:-4.175%;width:116%;margin:0}
+.face{position:absolute;inset:7.5% 12% 7%;display:flex;flex-direction:column;align-items:center}
+.face .seal{display:block;width:14cqw;flex:none}
+.script{margin:3cqw 0 0;font:400 14.5cqw/1.05 "Pinyon Script",cursive;white-space:nowrap}
+.title{margin:3.5cqw 0 0;font:500 6.4cqw/1.3 "Bodoni Moda",serif;letter-spacing:.14em;text-transform:uppercase;text-wrap:balance}
+.title:focus{outline:none}
+.rest{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:100%;padding-top:2cqw}
+.rule{display:flex;align-items:center;gap:2.5cqw;width:46%;color:rgba(214,178,110,.8)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor}
+.rule i{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);background:currentColor}
+.lede{margin:0;max-width:24ch;font:italic 400 6cqw/1.4 "Bodoni Moda",serif;text-wrap:balance}
+.label{display:block;font-weight:600;font-size:3.3cqw;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.val{margin-top:1.2cqw;font:400 5.6cqw/1.35 "Bodoni Moda",serif}
+.val.it{font-style:italic}
+.pair{display:flex;flex-direction:column;align-items:center}
+.sign{margin:0;font:400 10.5cqw/1.1 "Pinyon Script",cursive}
+.caps{font-size:3.6cqw;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.by{margin:0}
+.ink{text-shadow:0 0 .4px rgba(241,232,216,.5),0 1px 1px rgba(0,0,0,.25)}
+
+.record{width:calc(var(--S)*.36);left:calc(var(--S)*.03);top:calc(var(--S)*1.62);z-index:5;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.record img{width:100%}
+.record::before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.6),0 14px 18px rgba(0,0,0,.5)}
+.record span{position:absolute;inset:0;display:grid;place-items:center;padding-top:16%;font:600 calc(var(--S)*.021)/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#4a3a28;pointer-events:none}
+.record.playing img{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* reveal timeline (≈1.7s from tap) */
+.opening .env{animation:press .2s ease forwards}
+@keyframes press{to{transform:scale(1.04)}}
+.opening .hint{animation:none;opacity:0}
+.opening .flash{animation:flashin .22s ease .16s forwards}
+@keyframes flashin{to{opacity:.94}}
+.reveal .flash{opacity:.94;animation:flashout .45s ease forwards}
+@keyframes flashout{to{opacity:0}}
+.reveal .card{transform:translateY(calc(var(--S)*1.36));animation:rise .62s cubic-bezier(.25,.75,.2,1) .15s forwards}
+@keyframes rise{to{transform:translateY(0)}}
+.reveal .title,.reveal .rest{opacity:0;animation:fadein .45s ease .78s forwards}
+@keyframes fadein{to{opacity:1}}
+.reveal .prop,.reveal .record{animation:settle .7s ease both}
+@keyframes settle{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+
+/* ---------- ZOOM ---------- */
+.zoom{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(8,6,6,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:zoom-out}
+.zoom .card{position:relative;left:auto;top:auto;width:min(88vw,calc((100svh - 70px) * .52),460px);cursor:zoom-out;animation:zin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes zin{from{transform:scale(.85);opacity:0}}
+.zoom-x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;min-width:44px;min-height:44px;border:0;background:none;color:var(--ivory);font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+
+/* ---------- RSVP ---------- */
+.below{width:min(100%,480px);margin:0 auto;padding:4px 22px calc(56px + env(safe-area-inset-bottom));text-align:center}
+.tiny{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim)}
+.countdown{margin:22px 0 4px;font:italic 400 18px/1.4 "Bodoni Moda",serif;color:var(--ivory)}
+.countdown b{font:500 26px/1 "Bodoni Moda",serif;font-style:normal;margin:0 3px 0 8px;font-variant-numeric:lining-nums}
+.countdown b:first-of-type{margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;margin-top:18px;font:500 14px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ox-lo);background:var(--ivory);border:0;border-radius:1px;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.4),0 8px 18px -8px rgba(0,0,0,.8)}
+.btn:hover{background:#fff7e8}
+.btn[disabled]{opacity:.75;cursor:progress}
+.btn.full{width:100%}
+.linkish{background:none;border:0;padding:6px;font:inherit;color:var(--ivory);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.rsvp{margin-top:30px;padding:30px 22px 26px;text-align:left;background:rgba(14,10,10,.72);border:1px solid rgba(241,232,216,.14);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.rsvp h2{margin:0;text-align:center;font:400 46px/1.1 "Pinyon Script",cursive}
+.rsvp .sub{margin:2px 0 22px;text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-dim)}
+.field{margin-bottom:20px}
+.field label,legend{display:block;padding:0;margin-bottom:8px;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.opt{font-weight:400;color:var(--ivory-dim);letter-spacing:.06em}
+.help{display:block;margin-top:6px;font-size:13px;color:var(--ivory-dim)}
+input[type=text],input[type=tel],textarea{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 Inter,sans-serif;color:var(--ivory);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:1px;caret-color:var(--ivory)}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ivory);box-shadow:0 0 0 1px var(--ivory)}
+[aria-invalid=true]{border-color:var(--err)!important}
+fieldset{border:0;margin:0 0 20px;padding:0}
+.choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:1px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;line-height:1.3}
+.choice input:checked+span{background:var(--ivory);color:var(--ox-lo);border-color:var(--ivory);font-weight:600}
+.choice input:focus-visible+span{outline:2px solid var(--ivory);outline-offset:2px}
+.ferr{display:block;margin-top:6px;font-size:13px;color:var(--err)}
+.ferr:empty{display:none}
+.notice{margin:0 0 18px;padding:12px 14px;background:var(--ivory);color:#6e1a22;font-size:15px;border-radius:1px}
+.notice:empty{display:none}
+.hp{position:absolute;left:-9999px}
+.done{margin-top:26px;padding:26px 8px 0}
+.done p{margin:0 auto;max-width:26ch;font:italic 400 22px/1.45 "Bodoni Moda",serif}
+.done:focus{outline:none}
+.cal{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px}
+.cal .btn{text-decoration:none}
+.spin{width:16px;height:16px;border:2px solid rgba(43,10,14,.3);border-top-color:var(--ox-lo);border-radius:50%;animation:spin .8s linear infinite}
+
+/* older iPhones (before iOS 16) without container units */
+@supports not (width:1cqw){
+  .face .seal{width:40px}.script{font-size:42px}.title{font-size:18px}.lede{font-size:17px}.label{font-size:10px}.val{font-size:16px}.sign{font-size:30px}.caps{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .linen::before,.open .key .sh,.open .florals .sh,.bubbles,.glint{animation:none!important}
+  .bubbles{display:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .record.playing img{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="linen" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <p class="from"><small id="from-line">You have mail from</small><span>Meshia</span></p>
+  <button class="env" id="env" type="button" aria-label="Open your invitation" aria-describedby="hint">
+    <img class="sh" src="assets/env-closed-s.webp" width="1392" height="985" alt="">
+  </button>
+  <p class="hint" id="hint">Tap the envelope to open</p>
+</section>
+
+<!-- THE FLAT-LAY -->
+<main class="stage-wrap" id="main">
+  <div class="stage">
+    <div class="prop florals"><img class="sh" src="assets/florals-s.webp" alt="" width="1160" height="905"></div>
+    <div class="prop coupe"><img class="sh" src="assets/coupe-s.webp" alt="" width="812" height="1086"><div class="glint"></div><div class="bubbles" id="bubbles"></div></div>
+    <div class="envback"><img class="sh" src="assets/env-open-s.webp" alt="" width="1624" height="1661"></div>
+    <div class="slot">
+      <button class="card" id="card" type="button" aria-label="Enlarge invitation">
+        <img src="assets/card-s.webp" alt="" width="1160" height="1675">
+        <div class="face ink">
+          <span class="seal"><img class="sh" src="assets/seal-s.webp" alt="" width="302" height="302"></span>
+          <p class="script">You’re invited</p>
+          <h1 class="title" id="title" tabindex="-1">Murder at the Penthouse</h1>
+          <div class="rest">
+            <div class="rule" aria-hidden="true"><i></i></div>
+            <p class="lede">An evening of champagne, dinner, and a little mystery.</p>
+            <div class="rule" aria-hidden="true"><i></i></div>
+            <div class="pair"><span class="label">When</span>
+              <div class="val"><span class="d-date">Saturday, January 23, 2027</span><br><span class="d-time">7:00 p.m. ET</span></div></div>
+            <div class="pair"><span class="label">Dress code</span>
+              <div class="val it d-dress">Dressed to kill</div></div>
+            <div class="rule" aria-hidden="true"><i></i></div>
+            <p class="caps by">RSVP by <span class="d-by">January 14, 2027</span></p>
+          </div>
+        </div>
+      </button>
+    </div>
+    <div class="pocket"><img class="sh" src="assets/env-pocket-s.webp" alt="" width="1624" height="1661"></div>
+    <div class="prop key"><img class="sh" src="assets/key-s.webp" alt="" width="696" height="671"></div>
+    <button class="record" id="record" type="button" hidden aria-pressed="false" aria-label="Play music">
+      <img src="assets/record.webp" alt="" width="600" height="604"><span id="record-label">Play</span>
+    </button>
+  </div>
+
+  <div class="below">
+    <p class="tiny">Tap the card to read it up close</p>
+    <p class="countdown" id="countdown" hidden aria-live="off"></p>
+
+    <div id="already" class="done" hidden>
+      <p id="already-msg"></p>
+      <button type="button" class="linkish" id="change">Update my RSVP</button>
+    </div>
+
+    <button type="button" class="btn" id="open-rsvp" aria-expanded="false" aria-controls="rsvp">Confirm your RSVP</button>
+
+    <form id="rsvp" class="rsvp" novalidate hidden>
+      <h2 id="rsvp-h" tabindex="-1">Kindly reply</h2>
+      <p class="sub">by <span class="d-by">January 14, 2027</span></p>
+      <div class="notice" id="notice" role="alert" aria-live="assertive"></div>
+
+      <div id="who">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="full_name" autocomplete="name" autocapitalize="words" aria-describedby="name-err">
+          <span class="ferr" id="name-err"></span>
+        </div>
+      </div>
+
+      <fieldset aria-describedby="att-err">
+        <legend id="att-legend">Will you be joining us?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes"><span>Attending</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no" id="att-no"><span>Unable to attend</span></label>
+        </div>
+        <span class="ferr" id="att-err"></span>
+      </fieldset>
+
+      <div class="field" id="diet-wrap" hidden>
+        <label for="diet">Dietary restrictions <span class="opt">(optional)</span></label>
+        <textarea id="diet" name="dietary" rows="3" maxlength="400"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="company" id="company" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn full" id="send">Send RSVP</button>
+    </form>
+
+    <div id="done" class="done" hidden tabindex="-1" aria-live="polite"><p id="done-msg"></p></div>
+    <div id="cal" class="cal" hidden>
+      <a class="btn" id="cal-apple" href="invite.ics">Add to my calendar</a>
+      <a class="linkish" id="cal-google" href="#" target="_blank" rel="noopener">Using Google Calendar?</a>
+    </div>
+  </div>
+</main>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Your invitation">
+  <button class="zoom-x" id="zoom-x" type="button">Close</button>
+  <div id="zoom-slot"></div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   EDIT EVERYTHING HERE — one place for the event details and RSVP hookup
+   ===================================================================== */
+const CONFIG = {
+  host:        "Meshia",
+  eventName:   "Murder at the Penthouse",
+  eventStart:  "2027-01-23T19:00:00-05:00",   // date + time of the party (ET is -05:00 in January)
+  rsvpBy:      "2027-01-14T23:59:00-05:00",   // RSVP deadline
+  timeZone:    "America/New_York",
+  timeZoneLabel: "ET",
+  dressCode:   "Dressed to kill",
+
+  // Paste the URL from your GoHighLevel "Inbound Webhook" trigger here:
+  webhookUrl:  "https://services.leadconnectorhq.com/hooks/kpcweSyDVwC8bIYzktry/webhook-trigger/8fdMFZkezGfmm2cuYPqI",
+
+  eventEnd:    "2027-01-23T23:00:00-05:00",   // used for "Add to calendar"
+  openSound:   "assets/open.mp3",             // the seal-and-paper sound when they tap. "" to turn off.
+
+  // Optional song for the record player, e.g. "assets/song.mp3". Leave "" to hide the record.
+  music:       "assets/jazz.mp3",
+
+  messages: {
+    yes: "You’re on the list. I’ll text you your arrival instructions on the day.",
+    no:  "Thanks for letting me know."
+  }
+};
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const body = document.body;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qs = new URLSearchParams(location.search);
+const demo = qs.has('demo');
+
+/* ---- personal links: ?to=Jordan&id=<GHL contact id> ---- */
+const clean = v => (v || '').replace(/[^\p{L}\p{M} '’.-]/gu, '').trim().slice(0, 40);
+const guestName = clean(qs.get('to'));
+const guestId = (qs.get('id') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+const keyPrefix = 'mp19:' + (guestId || 'open') + ':';
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(keyPrefix+k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(keyPrefix+k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem(keyPrefix+k)}catch(e){}}
+};
+if (guestName){
+  $('#from-line').textContent = guestName + ', you have mail from';
+  $('#env').setAttribute('aria-label', 'Open your invitation, ' + guestName);
+}
+$('.from span').textContent = CONFIG.host;
+
+/* ---- event details from CONFIG ---- */
+const start = new Date(CONFIG.eventStart), by = new Date(CONFIG.rsvpBy);
+const fDate = new Intl.DateTimeFormat('en-US',{timeZone:CONFIG.timeZone,weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const fTime = new Intl.DateTimeFormat('en-US',{timeZone:CONFIG.timeZone,hour:'numeric',minute:'2-digit',hour12:true});
+const fBy = new Intl.DateTimeFormat('en-US',{timeZone:CONFIG.timeZone,month:'long',day:'numeric',year:'numeric'});
+const timeText = fTime.format(start).replace(/\s?AM$/i,' a.m.').replace(/\s?PM$/i,' p.m.') + ' ' + CONFIG.timeZoneLabel;
+$$('.d-date').forEach(n => n.textContent = fDate.format(start));
+$$('.d-time').forEach(n => n.textContent = timeText);
+$$('.d-dress').forEach(n => n.textContent = CONFIG.dressCode);
+$$('.d-by').forEach(n => n.textContent = fBy.format(by));
+
+/* ---- champagne bubbles ---- */
+{ const bb = $('#bubbles'); let h = '';
+  for (let i = 0; i < 14; i++){
+    const left = 8 + Math.random()*84, d = (2 + Math.random()*1.8).toFixed(2), t = (Math.random()*3).toFixed(2), x = (Math.random()*6-3).toFixed(1), sz = (1.5 + Math.random()*2).toFixed(1);
+    h += `<i style="left:${left}%;--d:${d}s;--t:-${t}s;--x:${x}px;width:${sz}px;height:${sz}px"></i>`;
+  }
+  bb.innerHTML = h; }
+
+/* ---- add to calendar (Google link; Apple/Outlook use invite.ics) ---- */
+{ const z = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const g = new URL('https://calendar.google.com/calendar/render');
+  g.searchParams.set('action','TEMPLATE'); g.searchParams.set('text', CONFIG.eventName);
+  g.searchParams.set('dates', z(CONFIG.eventStart) + '/' + z(CONFIG.eventEnd));
+  g.searchParams.set('details', 'Hosted by ' + CONFIG.host + '. Dress code: ' + CONFIG.dressCode + '. Arrival details come by text on the day.');
+  g.searchParams.set('location', 'The Penthouse (address by text)');
+  $('#cal-google').href = g.toString(); }
+
+/* ---- opening sound (plays on their tap, never on its own) ---- */
+const sfx = CONFIG.openSound ? new Audio(CONFIG.openSound) : null;
+if (sfx){ sfx.preload = 'auto'; sfx.volume = .8; }
+
+/* ---- countdown ---- */
+{ const el = $('#countdown');
+  const tick = () => {
+    const ms = start - Date.now();
+    if (ms <= 0){ el.hidden = true; return; }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24, m = Math.floor(ms/6e4)%60;
+    const u = (n,w) => `<b>${n}</b>${w}${n===1?'':'s'}`;
+    el.innerHTML = 'The evening begins in' + (d ? u(d,' day') : '') + u(h,' hour') + (d ? '' : u(m,' minute'));
+    el.hidden = false;
+  };
+  tick(); setInterval(tick, 30000); }
+
+/* ---- reveal ---- */
+let opened = false;
+function done(){
+  body.classList.remove('reveal'); body.classList.add('open');
+  $('#title').focus({preventScroll:true});
+}
+function openEnvelope(){
+  if (opened) return; opened = true;
+  if (sfx) sfx.play().catch(() => {});
+  if (reduce){ body.classList.add('revealed'); done(); return; }
+  body.classList.add('opening');
+  setTimeout(() => {                       // flash at its brightest: swap scenes
+    body.classList.remove('opening');
+    body.classList.add('revealed','reveal');
+    window.scrollTo(0,0);
+    setTimeout(done, 1300);
+  }, 400);
+}
+$('#env').addEventListener('click', openEnvelope);
+document.addEventListener('keydown', e => {
+  if (!opened && (e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body){ e.preventDefault(); openEnvelope(); }
+});
+
+/* ---- tap card to read up close ---- */
+const zoom = $('#zoom'), zslot = $('#zoom-slot'); let lastFocus = null;
+function openZoom(){
+  lastFocus = document.activeElement;
+  const c = $('#card').cloneNode(true);
+  c.removeAttribute('id'); c.setAttribute('aria-label','Close invitation');
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  c.querySelectorAll('[tabindex]').forEach(n => n.removeAttribute('tabindex'));
+  zslot.replaceChildren(c); zoom.hidden = false; $('#zoom-x').focus();
+}
+function closeZoom(){ zoom.hidden = true; zslot.replaceChildren(); if (lastFocus) lastFocus.focus({preventScroll:true}); }
+$('#card').addEventListener('click', openZoom);
+zoom.addEventListener('click', closeZoom);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !zoom.hidden) closeZoom(); });
+
+/* ---- record player (only if a song is set) ---- */
+if (CONFIG.music){
+  const rec = $('#record'), audio = new Audio(CONFIG.music); audio.loop = true; audio.preload = 'none'; audio.volume = .55;
+  rec.hidden = false;
+  rec.addEventListener('click', async () => {
+    if (audio.paused){
+      try { await audio.play(); rec.classList.add('playing'); rec.setAttribute('aria-pressed','true'); rec.setAttribute('aria-label','Pause music'); $('#record-label').textContent = 'Pause'; } catch(e){}
+    } else {
+      audio.pause(); rec.classList.remove('playing'); rec.setAttribute('aria-pressed','false'); rec.setAttribute('aria-label','Play music'); $('#record-label').textContent = 'Play';
+    }
+  });
+}
+
+/* ---- returning guest ---- */
+const prior = store.get('done');
+if (prior){
+  $('#already-msg').textContent = prior.attending === 'yes'
+    ? "You’ve already RSVP’d. You’re on the list."
+    : "You’ve already let me know you can’t make it.";
+  $('#already').hidden = false; $('#open-rsvp').hidden = true;
+  $('#cal').hidden = prior.attending !== 'yes';
+}
+$('#change').addEventListener('click', () => { $('#already').hidden = true; showForm(); });
+
+/* ---- RSVP form ---- */
+const form = $('#rsvp'), openBtn = $('#open-rsvp');
+const nameI = $('#name'), dietI = $('#diet'), dietWrap = $('#diet-wrap');
+const notice = $('#notice'), send = $('#send');
+const personal = !!(guestId && guestName);
+if (personal){
+  $('#who').hidden = true;
+  $('#att-legend').textContent = guestName + ', will you be joining us?';
+}
+
+function showForm(){
+  form.hidden = false; openBtn.hidden = true; openBtn.setAttribute('aria-expanded','true');
+  form.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+  setTimeout(() => (personal ? $('#att-yes') : nameI).focus({preventScroll:true}), reduce ? 0 : 350);
+}
+openBtn.addEventListener('click', showForm);
+
+const attending = () => (form.querySelector('input[name=attending]:checked')||{}).value || '';
+function syncDiet(){ dietWrap.hidden = true; }
+form.addEventListener('change', e => { if (e.target.name === 'attending'){ syncDiet(); setErr('att',''); } saveDraft(); });
+form.addEventListener('input', saveDraft);
+function saveDraft(){ store.set('draft',{n:nameI.value,a:attending(),d:dietI.value}); }
+const draft = store.get('draft');
+if (draft){
+  nameI.value = draft.n||''; dietI.value = draft.d||'';
+  if (draft.a === 'yes' || draft.a === 'no') $('#att-' + draft.a).checked = true;
+  syncDiet();
+}
+
+function setErr(id,msg){
+  $('#'+id+'-err').textContent = msg;
+  if (id !== 'att') $('#'+id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+function validate(){
+  let first = null;
+  if (!personal){
+    const n = nameI.value.trim();
+    setErr('name', n.length < 2 ? 'Please enter your name.' : ''); if (n.length < 2) first = first || nameI;
+  }
+  setErr('att', attending() ? '' : 'Please choose one.'); if (!attending()) first = first || $('#att-yes');
+  if (first) first.focus();
+  return !first;
+}
+
+let submissionId = store.get('sid') || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+store.set('sid', submissionId);
+
+async function post(payload){
+  if (demo) { await new Promise(r => setTimeout(r, 700)); return true; }
+  if (!/^https:\/\//.test(CONFIG.webhookUrl)) throw new Error('not-configured');
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(CONFIG.webhookUrl, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload), signal: ctl.signal});
+    if (!res.ok) throw new Error('http-' + res.status);
+    return true;
+  } finally { clearTimeout(t); }
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  notice.textContent = '';
+  if (!validate()) return;
+  const a = attending();
+  const full = personal ? guestName : nameI.value.trim().replace(/\s+/g,' ');
+  const parts = full.split(' ');
+  const payload = {
+    submission_id: submissionId,
+    contact_id: personal ? guestId : '',
+    event_name: CONFIG.eventName,
+    event_date: fDate.format(start) + ', ' + timeText,
+    full_name: full,
+    first_name: parts[0],
+    last_name: parts.slice(1).join(' '),
+    attending: a,
+    response: a === 'yes' ? 'Attending' : 'Unable to attend',
+    submitted_at: new Date().toISOString()
+  };
+  const isBot = $('#company').value !== '';
+
+  send.disabled = true; form.setAttribute('aria-busy','true');
+  send.innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
+  try {
+    if (!isBot) await post(payload);
+    store.set('done', {attending:a}); store.del('draft'); store.del('sid');
+    form.hidden = true;
+    $('#done-msg').textContent = CONFIG.messages[a === 'yes' ? 'yes' : 'no'];
+    $('#done').hidden = false; $('#done').focus();
+    $('#cal').hidden = a !== 'yes';
+  } catch (err) {
+    notice.textContent = err.message === 'not-configured'
+      ? 'RSVPs aren’t connected yet. Please try again a little later.'
+      : 'That didn’t go through. Your answers are still here. Check your connection and tap “Send RSVP” to try again.';
+    notice.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  } finally {
+    send.disabled = false; form.removeAttribute('aria-busy');
+    send.textContent = 'Send RSVP';
+  }
+});
+}
+</script>
+</body>
+</html>
